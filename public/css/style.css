@@ -1,0 +1,20 @@
+/* Original CSS (readable version) */
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+margin: 20px;
+}
+img {
+display: block;
+max-width: 100%;
+height: auto;
+margin: 20px auto;
+
+
+
+}
+button
+{ 8px 14px;
+padding:
+cursor: pointer;
+}

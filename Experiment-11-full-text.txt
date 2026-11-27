@@ -1,0 +1,124 @@
+EXPERIMENT 11
+Objective: Optimize an existing website by implementing caching, minification of
+CSS/JS, and lazy loading of images.
+1. Aim
+To make a website faster by using caching, minified CSS and JavaScript files, and lazy
+loading of images.
+2. Software Required
+•
+
+Visual Studio Code (code editor)
+• Web Browser (Google Chrome)
+• Git and GitHub (version control and online repository)
+• Node.js and npm
+• Express.js
+• Chrome DevTools (Network tab)
+• clean-css-cli and terser (for minification)
+• Render (to host the site online)
+3. Description
+Website optimization reduces the loading time of a page. Caching lets the browser keep
+files for some time, so they do not need to be downloaded again. This is controlled by
+the Cache-Control header, which is set here to 7 days using Express.
+Minification removes spaces, comments and new lines from CSS and JavaScript files,
+which makes them smaller. Lazy loading (loading="lazy") tells the browser to load an
+image only when the user scrolls near it, so the page opens faster. The defer attribute on
+the script tag lets the page load before the script runs.
+
+4. Source Code
+File 1: server.js
+const express = require("express");
+const app = express();
+// CACHING: the browser keeps the files for 7 days
+app.use(express.static("public", { maxAge: "7d" }));
+// Cloud platforms give the port in process.env.PORT
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log("Server running on port " + PORT));
+File 2: public/index.html
+<!DOCTYPE html>
+
+
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimized Website</title>
+<!-- MINIFIED CSS (style.min.css is the small version of style.css) -->
+<link rel="stylesheet" href="css/style.min.css">
+</head>
+<body>
+<h1>Photo Gallery</h1>
+<p>Scroll down. Images load only when you reach them.</p>
+<!-- LAZY LOADING: loading="lazy" tells the browser to load the image later.
+width and height stop the page from jumping while loading. -->
+<img src="https://picsum.photos/600/400?1" alt="Photo 1" loading="lazy"
+width="600" height="400">
+<img src="https://picsum.photos/600/400?2" alt="Photo 2" loading="lazy"
+width="600" height="400">
+<img src="https://picsum.photos/600/400?3" alt="Photo 3" loading="lazy"
+width="600" height="400">
+<img src="https://picsum.photos/600/400?4" alt="Photo 4" loading="lazy"
+width="600" height="400">
+<button id="btn">Click me</button>
+<p id="msg"></p>
+<!-- MINIFIED JS; defer lets the page load first -->
+<script src="js/script.min.js" defer></script>
+</body>
+</html>
+File 3: public/css/style.css (original)
+/* Original CSS (readable version) */
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+margin: 20px;
+}
+img {
+display: block;
+max-width: 100%;
+height: auto;
+margin: 20px auto;
+
+
+
+}
+button
+{ 8px 14px;
+padding:
+cursor: pointer;
+}
+File 4: public/css/style.min.css (minified)
+body{font-family:Arial,sans-serif;text-align:center;margin:20px}img{display:block;maxwidth:100%;height:auto;margin:20px auto}button{padding:8px 14px;cursor:pointer}
+File 5: public/js/script.js (original)
+// Original JavaScript (readable version)
+var button = document.getElementById("btn");
+var message = document.getElementById("msg");
+button.addEventListener("click", function () {
+message.textContent = "Button was clicked!";
+});
+File 6: public/js/script.min.js (minified)
+var
+button=document.getElementById("btn"),message=document.getElementById("msg");
+button.addEventListener("click",function(){message.textContent="Button was
+clicked!"});
+File 7: package.json
+{
+"name": "optimized-site",
+"version": "1.0.0",
+"scripts": { "start": "node server.js" },
+"dependencies": { "express": "^4.19.2" }
+}
+5. Output
+The optimized website loads files from the browser cache on the second visit, uses
+smaller minified files, and loads images only when the user scrolls to them.
+Live Website Link: https://exp11-optimized.onrender.com
+GitHub Repository Link: ABHISHEK-DHASMANA/exp11-optimized
+
+
+
+Output Screenshots:
+
+6. Conclusion:
+In this experiment, I optimized a website using caching, minification and lazy loading. I
+learned how the Cache-Control header works, how minified files reduce the file size,
+and how lazy loading makes a page load faster. I checked the results using the Network
+tab in Chrome DevTools
